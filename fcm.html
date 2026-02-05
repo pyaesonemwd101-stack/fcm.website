@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        background: #0f172a;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1000px; /* Gives the 3D depth */
+        overflow: hidden;
+        font-family: sans-serif;
+    }
+
+    .scene {
+        width: 200px;
+        height: 200px;
+        transform-style: preserve-3d;
+        animation: rotateScene 10s infinite linear;
+    }
+
+    /* The Cube */
+    .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.5s;
+    }
+
+    .face {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border: 4px solid #ffcf40;
+        background: rgba(37, 99, 235, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: white;
+        box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+    }
+
+    /* Positioning faces in 3D space */
+    .front  { transform: rotateY(0deg) translateZ(100px); }
+    .back   { transform: rotateY(180deg) translateZ(100px); }
+    .right  { transform: rotateY(90deg) translateZ(100px); }
+    .left   { transform: rotateY(-90deg) translateZ(100px); }
+    .top    { transform: rotateX(90deg) translateZ(100px); }
+    .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+    /* Cartoon details */
+    .face::after {
+        content: "Grade 7";
+        font-size: 12px;
+        position: absolute;
+        bottom: 10px;
+        opacity: 0.5;
+    }
+
+    @keyframes rotateScene {
+        from { transform: rotateX(0deg) rotateY(0deg); }
+        to { transform: rotateX(360deg) rotateY(360deg); }
+    }
+
+    .heart {
+        color: #ef4444;
+        filter: drop-shadow(0 0 10px #ef4444);
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    h2 {
+        position: absolute;
+        top: 50px;
+        color: white;
+        text-align: center;
+        width: 100%;
+    }
+</style>
+</head>
+<body>
+
+    <h2>20 Years of Silence</h2>
+
+    <div class="scene">
+        <div class="cube">
+            <div class="face front"><span class="heart">❤️</span></div>
+            <div class="face back"><span>✉️</span></div>
+            <div class="face right"><span>🔒</span></div>
+            <div class="face left"><span>⏳</span></div>
+            <div class="face top"><span>☁️</span></div>
+            <div class="face bottom"><span>💔</span></div>
+        </div>
+    </div>
+
+</body>
+</html>
